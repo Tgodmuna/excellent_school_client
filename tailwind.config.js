@@ -7,6 +7,10 @@ module.exports = {
         primary: 'rgb(96, 32, 0)',
         secondary: 'rgb(251, 191, 36)',
       },
+      fontFamily: {
+        Caveat: ['Caveat', 'cursive'],
+        Berkshire: ['cursive', 'Caveat'],
+      },
     },
   },
   plugins: [],
