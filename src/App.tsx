@@ -1,11 +1,11 @@
 import React from 'react';
 import './App.css';
-import Header from './components/header/Header';
+import Layout from './layouts/Layout';
 
 function App() {
   return (
     <div className="App text-red-400 text-center text-lg m-auto">
-      <Header />
+      <Layout />
     </div>
   );
 }
