@@ -9,7 +9,8 @@ module.exports = {
       },
       fontFamily: {
         Caveat: ['Caveat', 'cursive'],
-        Berkshire: ['cursive', 'Caveat'],
+        poppins: ['Poppins', 'sans-serif'],
+        Berkshire: ['Berkshire Swash', 'cursive', 'Caveat'],
       },
     },
   },
