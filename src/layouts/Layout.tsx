@@ -4,6 +4,7 @@ import HeroImage from '../components/hero/HeroImage';
 import Statistics from '../components/statistics/Statistics';
 import Intro from '../components/about/Intro';
 import NewsEvents from '../components/news/NewsEvents';
+import Testimonials from '../components/Testimonials/Testimonial';
 
 const Layout = () => {
   return (
@@ -14,6 +15,7 @@ const Layout = () => {
         <Statistics />
         <Intro />
         <NewsEvents />
+        <Testimonials />
       </main>
       <footer>
         <h3>Footer</h3>
