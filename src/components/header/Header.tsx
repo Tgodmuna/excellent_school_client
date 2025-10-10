@@ -1,68 +1,66 @@
 import React from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import HamburgerMenuButton from './Hamburger';
+import Logo from './Logo';
+import navLinks from './NavData';
+import NavItem from './NavItem';
 
 const Header = () => {
   const [isOpen, setIsOpen] = React.useState<boolean>(false);
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-    console.log(isOpen);
-  };
+  const toggleMenu = () => setIsOpen(!isOpen);
 
   return (
-    <header className={`bg-secondary text-gray-400 p-1`}>
-      {
-        <div className={`flex items-center justify-between`}>
-          <Logo />
+    <header className="bg-secondary text-gray-200 p-3 shadow-md sticky top-0 z-50 backdrop-blur-md bg-opacity-90">
+      <div className="flex items-center justify-between max-w-7xl mx-auto">
+        <Logo />
 
-          <div className={`flex items-center md:hidden`}>
-            <HamburgerMenuButton onClick={toggleMenu} isOpen={isOpen} />
-          </div>
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex space-x-8">
+          {navLinks.map(link => (
+            <NavItem key={link.label} link={link} />
+          ))}
+        </nav>
+
+        {/* Hamburger for mobile */}
+        <div className="md:hidden">
+          <HamburgerMenuButton onClick={toggleMenu} isOpen={isOpen} />
         </div>
-      }
+      </div>
+
+      {/* Mobile Sidebar */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.aside
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ type: 'spring', stiffness: 80 }}
+            className="fixed top-0 right-0 w-3/4 h-full bg-secondary text-white shadow-2xl z-40 p-6 flex flex-col space-y-4"
+          >
+            <button
+              onClick={toggleMenu}
+              className="text-white font-bold self-end text-2xl"
+            >
+              ✕
+            </button>
+            {navLinks.map(link => (
+              <div key={link.label}>
+                <p className="font-semibold text-lg mb-2">{link.label}</p>
+                {link.children && (
+                  <ul className="pl-4 space-y-1 text-gray-300">
+                    {link.children.map(child => (
+                      <li key={child}>{child}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </motion.aside>
+        )}
+      </AnimatePresence>
     </header>
   );
 };
 
 export default Header;
-
-//logo component
-const Logo = () => {
-  return (
-    <img
-      src="./assets/images/logo/motto.png"
-      alt="Logo"
-      className="size-[5rem] shadow-md shadow-primary bg-white rounded-full ml-2 p-0 object-contain"
-    />
-  );
-};
-
-//hamburger menu button component
-const HamburgerMenuButton = (props: {
-  onClick: () => void;
-  isOpen: boolean;
-}) => {
-  if (props.isOpen) {
-    // Close icon
-    return (
-      <button
-        className=" p-3 mr-2 shadow-md shadow-black focus:outline-none transition-all duration-500  bg-white font-extrabold rounded-full"
-        onClick={props.onClick}
-        aria-label="Close Menu"
-      >
-        X
-      </button>
-    );
-  }
-  // Hamburger icon
-  return (
-    <button
-      className=" p-3 mr-2 focus:outline-none shadow-md shadow-black transition-all duration-500 bg-white rounded-full"
-      onClick={props.onClick}
-      aria-label="Menu"
-    >
-      <span className="block w-6 h-0.5 bg-gray-400 mb-1"></span>
-      <span className="block w-6 h-0.5 bg-gray-400 mb-1"></span>
-      <span className="block w-6 h-0.5 bg-gray-400"></span>
-    </button>
-  );
-};
