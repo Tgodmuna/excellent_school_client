@@ -29,14 +29,14 @@ export const secondarySchoolStatistics: StatisticsProps[] = [
     description: 'Mean score across all subjects',
   },
   {
-    id: 3,
+    id: 4,
     title: 'Certified Teachers',
     value: 85,
     icon: School,
     description: 'Total certified teaching staff',
   },
   {
-    id: 4,
+    id: 5,
     title: 'Clubs & Societies',
     value: 18,
     icon: UserIcon,
