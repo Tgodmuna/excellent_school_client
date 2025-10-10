@@ -14,7 +14,7 @@ const FooterCopyright = () => {
           rel="noopener noreferrer"
           className="text-blue-400 hover:underline"
         >
-          ThankGod Munachimso Agu (Tgod)
+          ThankGod Munachimso Agu (Tgod), +2348137808640
         </a>{' '}
         — Passionate Full Stack Developer from Nigeria.
       </p>
